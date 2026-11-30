@@ -11,7 +11,7 @@ study assistant.
 **Target users:** first- and second-year university students before exams.
 
 ## Design
-- Canva design: [paste the Canva link here]
+- Canva design: https://canva.link/nptsv4cfatzrnqe
 - Style: navy (`#0B1F3A`) + gold (`#C9A24D`), Playfair Display for headings, Inter for text.
 
 ## Features
