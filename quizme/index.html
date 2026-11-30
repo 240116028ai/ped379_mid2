@@ -1,0 +1,368 @@
+<!--
+  Student Names: [Full name 1], [Full name 2], [Full name 3]
+  Student IDs:   [ID 1], [ID 2], [ID 3]
+  Course:        PED 379 — Web Programming
+  Section:       [Section number]
+  Assignment:    Midterm 2 Project
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuizMe — free practice quizzes for university students before finals.">
+  <title>QuizMe — Exam Practice Lab</title>
+
+  <!-- Fonts: Playfair Display (headings) + Inter (text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <!-- defer: the script runs after the HTML is fully loaded -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Exam practice for university students</span>
+      <span class="topbar__accent">Free · No sign-up · Finals 2026</span>
+    </div>
+  </div>
+
+  <!-- ===== HEADER + NAVIGATION ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">
+        <img src="assets/images/logo.svg" alt="QuizMe shield logo" class="logo__icon" width="38" height="42">
+        <span class="logo__text">
+          <span class="logo__name">QUIZME</span>
+          <span class="logo__tagline">EXAM PRACTICE LAB</span>
+        </span>
+      </a>
+
+      <!-- Mobile menu button (shown only on small screens) -->
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="nav" id="main-nav" aria-label="Main">
+        <a href="#top" class="nav__link">Home</a>
+        <a href="#categories" class="nav__link">Categories</a>
+        <a href="#quiz-area" class="nav__link">Quiz</a>
+        <a href="#how" class="nav__link">How it works</a>
+        <a href="#setup" class="btn btn--gold btn--small">Start a quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__content fade-up">
+          <p class="eyebrow eyebrow--light">FREE EXAM PRACTICE</p>
+          <h1 class="hero__title">Test Yourself.<br>Ace Your Finals.</h1>
+          <p class="hero__text">Short quizzes in Computers, Mathematics, Science and History — with instant feedback and a study assistant that explains every mistake.</p>
+          <div class="hero__actions">
+            <a href="#setup" class="btn btn--gold">Start a quiz</a>
+            <a href="#how" class="hero__link">
+              <span class="hero__play" aria-hidden="true">▶</span>
+              How it works
+            </a>
+          </div>
+        </div>
+
+        <!-- Decorative illustration: a sample quiz card (hidden from screen readers) -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__card-back float-slow"></div>
+          <div class="preview-card float">
+            <div class="preview-card__meta"><span>COMPUTERS · MEDIUM</span><span>3 / 10</span></div>
+            <div class="progress"><div class="progress__bar" style="width: 30%"></div></div>
+            <p class="preview-card__question">Which data structure works on the FIFO principle?</p>
+            <div class="preview-card__option">Stack</div>
+            <div class="preview-card__option preview-card__option--correct">Queue — correct</div>
+            <div class="preview-card__option">Binary tree</div>
+          </div>
+          <div class="hero__badge float-slow">Score 8 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES (white bar over the hero) ===== -->
+    <section class="features" aria-label="Features">
+      <div class="container">
+        <ul class="features__list">
+          <li class="feature">
+            <span class="feature__number">I</span>
+            <h2 class="feature__title">Choose a Topic</h2>
+            <p class="feature__text">Four categories that match first-year courses.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__number">II</span>
+            <h2 class="feature__title">Pick a Level</h2>
+            <p class="feature__text">Easy, medium or hard — from 5 to 20 questions.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__number">III</span>
+            <h2 class="feature__title">Instant Feedback</h2>
+            <p class="feature__text">Every answer is checked the moment you click.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__number">IV</span>
+            <h2 class="feature__title">Study Assistant</h2>
+            <p class="feature__text">Short explanations for every mistake you make.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="section" id="categories">
+      <div class="container split">
+        <div class="split__text">
+          <p class="eyebrow">CATEGORIES</p>
+          <h2 class="section__title">Practice What Matters.<br>Know Where You Stand.</h2>
+          <p class="section__text">Questions come from the Open Trivia Database. Pick a category — it fills in the quiz settings for you.</p>
+          <a href="#setup" class="btn btn--navy">Set up a quiz</a>
+        </div>
+
+        <!-- data-category = Open Trivia DB category id (used by app.js) -->
+        <div class="categories">
+          <button type="button" class="category-card" data-category="18">
+            <span class="category-card__icon" aria-hidden="true">&lt;/&gt;</span>
+            <span class="category-card__name">Computers</span>
+            <span class="category-card__text">Algorithms, data structures, web basics</span>
+          </button>
+          <button type="button" class="category-card" data-category="19">
+            <span class="category-card__icon" aria-hidden="true">Σ</span>
+            <span class="category-card__name">Mathematics</span>
+            <span class="category-card__text">Calculus, geometry, arithmetic</span>
+          </button>
+          <button type="button" class="category-card" data-category="17">
+            <span class="category-card__icon" aria-hidden="true">Au</span>
+            <span class="category-card__name">Science &amp; Nature</span>
+            <span class="category-card__text">Chemistry, biology, astronomy</span>
+          </button>
+          <button type="button" class="category-card" data-category="23">
+            <span class="category-card__icon" aria-hidden="true">XV</span>
+            <span class="category-card__name">History</span>
+            <span class="category-card__text">Key events and famous people</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATS BAND ===== -->
+    <section class="stats" aria-label="QuizMe in numbers">
+      <div class="container">
+        <ul class="stats__list">
+          <li class="stat"><span class="stat__value">4</span><span class="stat__label">Categories</span></li>
+          <li class="stat"><span class="stat__value">3</span><span class="stat__label">Difficulty levels</span></li>
+          <li class="stat"><span class="stat__value">5–20</span><span class="stat__label">Questions per quiz</span></li>
+          <li class="stat"><span class="stat__value">100%</span><span class="stat__label">Free to use</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ SETUP FORM ===== -->
+    <section class="section" id="setup">
+      <div class="container split split--top">
+        <div class="split__text">
+          <p class="eyebrow">QUIZ SETTINGS</p>
+          <h2 class="section__title">Set Up Your Quiz</h2>
+          <p class="section__text">Your category, difficulty and number of questions are sent to the quiz API — so every quiz is built from your choices.</p>
+          <!-- Filled by app.js after a finished quiz -->
+          <p class="best-score" id="best-score" hidden></p>
+        </div>
+
+        <!-- novalidate: we use our own JavaScript validation instead of the browser's -->
+        <form class="card form" id="quiz-form" novalidate>
+          <h3 class="form__title">Your details</h3>
+
+          <!-- Success message (shown by app.js when the form is valid) -->
+          <p class="form-success" id="form-success" role="status" hidden></p>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="name" class="field__label">Your name</label>
+              <input type="text" id="name" name="name" class="field__input" placeholder="e.g. Aigerim" autocomplete="name" aria-describedby="name-error">
+              <span class="field__error" id="name-error"></span>
+            </div>
+            <div class="field">
+              <label for="email" class="field__label">Email</label>
+              <input type="email" id="email" name="email" class="field__input" placeholder="you@sdu.edu.kz" autocomplete="email" aria-describedby="email-error">
+              <span class="field__error" id="email-error"></span>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="category" class="field__label">Category</label>
+              <select id="category" name="category" class="field__input">
+                <option value="18">Computers</option>
+                <option value="19">Mathematics</option>
+                <option value="17">Science &amp; Nature</option>
+                <option value="23">History</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="amount" class="field__label">Number of questions (5–20)</label>
+              <input type="number" id="amount" name="amount" class="field__input" min="5" max="20" value="10" aria-describedby="amount-error">
+              <span class="field__error" id="amount-error"></span>
+            </div>
+          </div>
+
+          <fieldset class="difficulty">
+            <legend class="field__label">Difficulty</legend>
+            <div class="difficulty__options">
+              <label class="difficulty__option">
+                <input type="radio" name="difficulty" value="easy"> Easy
+              </label>
+              <label class="difficulty__option">
+                <input type="radio" name="difficulty" value="medium" checked> Medium
+              </label>
+              <label class="difficulty__option">
+                <input type="radio" name="difficulty" value="hard"> Hard
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn--navy btn--block">Start quiz</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ AREA =====
+         app.js shows ONE of these blocks at a time using the "hidden" attribute -->
+    <section class="section section--tight" id="quiz-area" aria-label="Quiz">
+      <div class="container container--narrow">
+
+        <!-- Status: idle / loading / empty / error (filled by app.js) -->
+        <div id="status" aria-live="polite">
+          <p class="state state--idle">Your quiz will appear here. Choose a category and press “Start quiz”.</p>
+        </div>
+
+        <!-- Question card -->
+        <article class="card quiz" id="quiz" hidden>
+          <div class="quiz__meta">
+            <span id="quiz-meta">COMPUTERS · MEDIUM</span>
+            <span id="quiz-counter">QUESTION 1 OF 10</span>
+          </div>
+          <div class="progress"><div class="progress__bar" id="progress-bar"></div></div>
+          <h3 class="quiz__question" id="question-text">Question text</h3>
+          <!-- Answer buttons are created by app.js: <button class="option">…</button> -->
+          <div class="quiz__options" id="options"></div>
+          <div class="quiz__footer" id="quiz-footer" hidden>
+            <p class="quiz__feedback" id="feedback"></p>
+            <button type="button" class="btn btn--gold" id="next-btn">Next question</button>
+          </div>
+        </article>
+
+        <!-- Results -->
+        <article class="card results" id="results" hidden>
+          <div class="results__top">
+            <!-- --score (0–100) is set by app.js and draws the gold ring -->
+            <div class="score-ring" id="score-ring" style="--score: 70">
+              <div class="score-ring__inner">
+                <span class="score-ring__value" id="score-value">7 / 10</span>
+                <span class="score-ring__percent" id="score-percent">70%</span>
+              </div>
+            </div>
+            <div>
+              <p class="eyebrow">YOUR RESULT</p>
+              <h3 class="results__title" id="results-title">Good effort — keep practicing!</h3>
+              <p class="section__text">Review your mistakes below — the study assistant explains each correct answer.</p>
+            </div>
+          </div>
+
+          <h4 class="results__subtitle">Review your mistakes</h4>
+          <!-- Mistake items are created by app.js (see .mistake in styles.css) -->
+          <ul class="mistakes" id="mistakes"></ul>
+
+          <div class="results__actions">
+            <button type="button" class="btn btn--navy" id="retry-btn">Try again</button>
+            <a href="#categories" class="btn btn--outline" id="new-topic-btn">Choose another topic</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2 class="section__title">Three Steps to Exam Confidence</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__number">01</span>
+            <h3 class="step__title">Set up your quiz</h3>
+            <p class="step__text">Enter your name and email, pick a category, difficulty and number of questions.</p>
+          </li>
+          <li class="step">
+            <span class="step__number">02</span>
+            <h3 class="step__title">Answer the questions</h3>
+            <p class="step__text">Questions load from the Open Trivia Database. Correct answers turn green, wrong ones red.</p>
+          </li>
+          <li class="step">
+            <span class="step__number">03</span>
+            <h3 class="step__title">Learn from mistakes</h3>
+            <p class="step__text">See your score and ask the study assistant to explain every question you missed.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION ===== -->
+    <section class="cta" aria-label="Start practicing">
+      <div class="container">
+        <div class="cta__box">
+          <div>
+            <h2 class="cta__title">Finals Are Coming.</h2>
+            <p class="cta__text">Ten minutes of practice a day makes the difference.</p>
+          </div>
+          <a href="#setup" class="btn btn--navy">Start a quiz</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__about">
+        <span class="footer__logo">QUIZME</span>
+        <p>A free practice tool that helps students check their knowledge before exams.</p>
+      </div>
+      <nav class="footer__col" aria-label="Footer">
+        <h2 class="footer__heading">Quick links</h2>
+        <a href="#categories">Categories</a>
+        <a href="#setup">Start a quiz</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <div class="footer__col">
+        <h2 class="footer__heading">Project</h2>
+        <span>PED 379 — Web Programming</span>
+        <span>Midterm 2 · 2026</span>
+        <span>[Your names]</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span>© 2026 QuizMe. Student project.</span>
+        <span>Questions: Open Trivia Database</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
