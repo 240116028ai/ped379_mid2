@@ -1,8 +1,8 @@
 /*
-  Student Names: [Full name 1], [Full name 2], [Full name 3]
-  Student IDs:   [ID 1], [ID 2], [ID 3]
+  Student Names: Arailym Toktalkhan, Aizat, Munar
+  Student IDs:   240116008, 240116028, 240116034
   Course:        PED 379 — Web Programming
-  Section:       [Section number]
+  Section:       05
   Assignment:    Midterm 2 Project
 */
 

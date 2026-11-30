@@ -1,6 +1,6 @@
 # QuizMe — Exam Practice Lab
 
-**Course:** PED 379 — Web Programming · **Assignment:** Midterm 2 Project · **Section:** [Section number]
+**Course:** PED 379 — Web Programming · **Assignment:** Midterm 2 Project · **Section:** [05]
 
 ## Project concept
 QuizMe is a free practice tool for university students preparing for finals. Popular quiz services
@@ -48,9 +48,9 @@ project-root/
 ## Group members and roles
 | Name | Student ID | Role |
 |---|---|---|
-| [Name 1] | [ID] | Design & layout: Canva design, HTML structure, CSS, responsive design, mobile menu |
-| [Name 2] | [ID] | Form & validation: form logic, error and success messages, AGENTS.md |
-| [Name 3] | [ID] | API & quiz logic: fetch, states, quiz flow, results, study assistant |
+| Munar Berikkhan | 240116034 | Design & layout: Canva design, HTML structure, CSS, responsive design, mobile menu |
+| Arailym Toktalkhan | 240116008 | Form & validation: form logic, error and success messages, AGENTS.md |
+| Aizat Nurzhan | 240116028 | API & quiz logic: fetch, states, quiz flow, results, study assistant |
 
 ## AI assistance disclosure
 [Each member describes in detail what the AI assistant did in their part: planning, design,
